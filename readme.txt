@@ -4,7 +4,7 @@ Contributors: treeflips, zeroneit
 Tags: lightbox, jquery lightbox, jquery, gallery, image, lightbox images, image lightbox, lightbox gallery, lightbox image, lightbox popup, featherlight, photo gallery, popup image, popup images, popup lightbox, responsive lightbox, swipe, wordpress image lightbox, wordpress lightbox, wordpress slideshow lightbox, photography, images, minimal, responsive, photo, photos  
 Requires at least: 4.0  
 Tested up to: 6.8
-Stable tag: 1.0.4
+Stable tag: 1.0.6
 Donate link: https://www.paypal.me/wpjohnny
 License: GPL-2.0+  
 
@@ -59,6 +59,14 @@ Plugin has no GUI options. Some handy filters are available to modify default be
 4. Group multiple images as a gallery by adding "gallery" class into wrapper element.
 
 == Changelog ==
+= 1.0.6 =
+
+Fix: Detect `.webp` image links in `testImages()` so Media File links (including Gutenberg Image blocks) open in the lightbox.
+
+= 1.0.5 =
+
+Security: Fixed unauthenticated stored XSS (CVE-2026-136485). Image auto-detection no longer targets comment links, and the Featherlight image filter builds img elements safely without HTML string concatenation.
+
 = 1.0.4 =
 
 Plugin was tested in latest WP 6.4.2 and description was updated. More screenshots were added to help customers with the images configuration.
