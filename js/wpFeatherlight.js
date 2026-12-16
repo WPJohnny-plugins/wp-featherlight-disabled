@@ -16,21 +16,44 @@
 	 * @return mixed
 	 */
 	function testImages( index, element ) {
-		return /(.png|.jpg|.jpeg|.gif|.tiff|.bmp)$/.test(
+		return /(.png|.jpg|.jpeg|.gif|.tiff|.bmp|.webp)$/.test(
 			$( element ).attr( 'href' ).toLowerCase().split( '?' )[0].split( '#' )[0]
 		);
 	}
 
 	/**
-	 * Filters all href elements on a page to add Featherlight's data attribute.
-	 * When a match is found, the data attribute is added so Featherlight will
-	 * open it normally.
+	 * Filters href elements in post content and galleries to add Featherlight's
+	 * data attribute. Comment author links and other comment anchors are excluded
+	 * so untrusted URLs are not automatically opened as lightbox images.
 	 *
 	 * @since  0.1.0
 	 * @return void
 	 */
 	function findImages() {
-		$body.find( 'a[href]' ).filter( testImages ).attr( 'data-featherlight', 'image' );
+		var contentSelectors = [
+			'.entry-content',
+			'.post-content',
+			'.wp-block-post-content',
+			'[class*="gallery"]'
+		].join( ', ' );
+
+		var commentSelectors = [
+			'#comments',
+			'.comments-area',
+			'.comment-list',
+			'.comment-body',
+			'.comment-author',
+			'.wp-block-comments',
+			'.wp-block-post-comments'
+		].join( ', ' );
+
+		$body.find( contentSelectors )
+			.find( 'a[href]' )
+			.filter( function() {
+				return 0 === $( this ).closest( commentSelectors ).length;
+			} )
+			.filter( testImages )
+			.attr( 'data-featherlight', 'image' );
 	}
 
 	/**

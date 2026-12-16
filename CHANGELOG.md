@@ -1,3 +1,16 @@
+## 1.0.6 / 1.3.5
+- Fix: Add `.webp` to `testImages()` so WebP Media File links receive `data-featherlight="image"` and open in the lightbox
+- Public plugin version: 1.0.6
+- Internal asset version (`WP_Featherlight::VERSION` / `WP_FEATHERLIGHT_VERSION`): 1.3.5
+
+## 1.0.5 / 1.3.4
+Security release for CVE-2026-136485 (Unauthenticated Stored XSS).
+
+- Security: Restrict automatic image detection to post content and gallery containers; exclude comment author and comment links
+- Security: Build Featherlight image elements with safe DOM attribute assignment instead of HTML string concatenation
+- Public plugin version: 1.0.5
+- Internal asset version (`WP_Featherlight::VERSION` / `WP_FEATHERLIGHT_VERSION`): 1.3.4
+
 ## 1.3.3
 This is primarily a maintenance release.
 
