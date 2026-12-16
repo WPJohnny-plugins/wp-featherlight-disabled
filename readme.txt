@@ -1,6 +1,6 @@
 === WP Featherlight Disabled ===
 
-Contributors: treeflips, zeroneit
+Contributors: treeflips
 Tags: lightbox, jquery lightbox, jquery, gallery, image, lightbox images, image lightbox, lightbox gallery, lightbox image, lightbox popup, featherlight, photo gallery, popup image, popup images, popup lightbox, responsive lightbox, swipe, wordpress image lightbox, wordpress lightbox, wordpress slideshow lightbox, photography, images, minimal, responsive, photo, photos  
 Requires at least: 4.0  
 Tested up to: 6.8
@@ -73,7 +73,7 @@ Plugin was tested in latest WP 6.4.2 and description was updated. More screensho
 
 = 1.0.2 =
 
-The official WP Featherlight plugin uses same meta value name for each post as our plugin. To avoid the same meta parameter name usage, we decided another meta name "zeroneit_featherlight_disable".
+Updated post meta handling to avoid conflicts with the official WP Featherlight plugin meta key.
 
 = 1.0.1 =
 
